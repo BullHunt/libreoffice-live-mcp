@@ -1,0 +1,25 @@
+[project]
+name = "libreoffice-live-mcp"
+version = "0.1.0"
+description = "MCP server that lets AI agents read and edit the documents open in your LibreOffice window, live, over a private UNO pipe"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.3,<3"]
+keywords = ["mcp", "libreoffice", "uno", "claude", "ai", "writer", "calc", "impress"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Office/Business :: Office Suites",
+]
+
+[project.scripts]
+libreoffice-live-mcp = "libreoffice_live_mcp.server:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/libreoffice_live_mcp"]
